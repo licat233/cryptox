@@ -1,0 +1,6 @@
+{
+  "name": "@licat/cryptox-v2-js-tests",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" }
+}
