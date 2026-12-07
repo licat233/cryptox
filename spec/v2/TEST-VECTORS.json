@@ -1,0 +1,41 @@
+{
+  "description": "Deterministic Cryptox v2 interoperability vector. Test-only keys and IVs; never use these values in production.",
+  "plaintextUtf8": "Cryptox v2 — 你好 🔐",
+  "password": "correct horse battery staple",
+  "shareKey": "UFFSU1RVVldYWVpbXF1eX2BhYmNkZWZnaGlqa2xtbm8",
+  "envelope": {
+    "v": 2,
+    "alg": "A256GCM",
+    "content": {
+      "iv": "EBESExQVFhcYGRob",
+      "ciphertext": "PozhZj2mQpO8Ryj_j-1Jt2rwq6um4qcuc2k",
+      "tag": "bC1J1bbppGB50kukqOp3vg"
+    },
+    "keySlots": [
+      {
+        "id": "MDEyMzQ1Njc4OTo7PD0-Pw",
+        "type": "password",
+        "kdf": {
+          "name": "PBKDF2",
+          "hash": "SHA-256",
+          "iterations": 600000,
+          "salt": "ICEiIyQlJicoKSorLC0uLw"
+        },
+        "wrap": {
+          "iv": "QEFCQ0RFRkdISUpL",
+          "ciphertext": "le2NVqmoQfYmDD3fKtwo0yxzCOttO_sBPhxF9gV3A74",
+          "tag": "cpk7HcrDtx6jjaPwcsUzqQ"
+        }
+      },
+      {
+        "id": "cHFyc3R1dnd4eXp7fH1-fw",
+        "type": "share",
+        "wrap": {
+          "iv": "gIGCg4SFhoeIiYqL",
+          "ciphertext": "iaTTxvZ5ChX-ybFuxITmIYrAWMxMmWBkMRSJBnxiOK0",
+          "tag": "sebn5jlijtEszmZBHkzIbg"
+        }
+      }
+    ]
+  }
+}

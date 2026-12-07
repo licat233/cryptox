@@ -1,0 +1,48 @@
+name: Cryptox v2
+
+on:
+  push:
+    branches: [main, feat/cryptox-v2]
+    paths:
+      - 'javascript/v2/**'
+      - 'typescript/v2/**'
+      - 'php/v2/**'
+      - 'golang/v2/**'
+      - 'spec/v2/**'
+      - 'README.md'
+      - '.github/workflows/cryptox-v2.yml'
+  pull_request:
+    paths:
+      - 'javascript/v2/**'
+      - 'typescript/v2/**'
+      - 'php/v2/**'
+      - 'golang/v2/**'
+      - 'spec/v2/**'
+      - 'README.md'
+      - '.github/workflows/cryptox-v2.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.3'
+          extensions: openssl
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.23'
+      - name: JavaScript tests
+        run: node --test javascript/v2/test.js
+      - name: PHP tests
+        run: php -d zend.assertions=1 -d assert.exception=1 php/v2/test.php
+      - name: Go tests
+        run: cd golang/v2 && go test ./...
+      - name: TypeScript type check
+        run: npx --yes --package typescript@5.8.3 tsc --noEmit --strict --target ES2022 --module ESNext --moduleResolution Bundler typescript/v2/cryptox.ts typescript/v2/test.ts
+      - name: Cross-language interoperability
+        run: bash spec/v2/run-interop.sh
